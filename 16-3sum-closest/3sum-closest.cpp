@@ -14,21 +14,19 @@ public:
             while(j < k){
                 int sum = nums[i] + nums[j] + nums[k];
                 int diff = abs(sum - target);
-
+                if(diff < mx){
+                        mx = diff;
+                        res = sum;
+                    }
                 // Update minimum difference and res
                 if(sum == target){
                         return sum ;
                 }else if(sum < target){
-                    if(diff < mx){
-                        mx = diff;
-                        res = sum;
-                    }
+    
                     j++;
                 }else{
-                     if(diff < mx){
-                        mx = diff;
-                        res = sum;
-                    }
+                    
+               
                     k--;
                 }
             
